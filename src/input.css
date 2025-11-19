@@ -1,0 +1,262 @@
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  --bg-color: #fa7055;
+  --color-light: rgba(132, 139, 200, 0.18);
+  --box-shadow: 0 2rem 3rem var(--color-light);
+  --padding-1: 1.2rem;
+
+  --card-border-radius: 2rem;
+  --border-radius-1: 0.4rem;
+  --border-radius-2: 0.8rem;
+  --border-radius-3: 1.2rem;
+  --card-padding: 1.8rem;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.hamburger-active {
+  @apply w-10;
+}
+
+.hamburger-active > span:nth-child(1) {
+  @apply rotate-30;
+}
+
+.hamburger-active > span:nth-child(2) {
+  @apply opacity-0;
+}
+
+.hamburger-active > span:nth-child(3) {
+  @apply -rotate-30;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+h3 {
+  font-size: 0.87rem;
+}
+
+h4 {
+  font-size: 0.8rem;
+}
+
+.card {
+  background: white;
+  box-shadow: var(--box-shadow);
+  border-radius: var(--card-border-radius);
+  padding: var(--card-padding);
+  transition: all 300ms ease;
+}
+
+.card:hover {
+  box-shadow: none;
+}
+.icon-card {
+  background: #fa7055;
+  padding: 0.5rem;
+  color: white;
+  border-radius: 50%;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.card.penghuni span {
+  background: #fa7055;
+}
+
+.card.kamar span {
+  background: sandybrown;
+}
+
+.card.pembayaran span {
+  background: green;
+}
+
+.recent-transaction h2 {
+  margin-bottom: 0.8rem;
+}
+
+.recent-transaction table {
+  width: 100%;
+  padding: 2rem;
+  text-align: center;
+  transition: all 300ms ease;
+}
+
+th,
+td {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+main table tbody td {
+  height: 2.8rem;
+  border-bottom: 1px solid var(--color-light);
+}
+
+main table tbody tr:last-child td {
+  border: none;
+}
+
+.recent-update {
+  background: white;
+  box-shadow: var(--box-shadow);
+  border-radius: var(--card-border-radius);
+  padding: var(--card-padding);
+  color: slategrey;
+  font-size: small;
+}
+
+/* .hamburger-sidebar {
+  width: 40px;
+  height: 40px;
+  background: #fa7055;
+  z-index: 1000px;
+  cursor: pointer;
+}
+
+.hamburger-sidebar::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 23px;
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  transform: translateY(-9px);
+  transition: 0, 5s;
+  box-shadow: 0 7.5px 0 #fff;
+}
+
+.hamburger-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 37px;
+  left: 23px;
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  transform: translateY(9px);
+  transition: 0, 5s;
+}
+
+.hamburger-sidebar.active::before {
+  transform: translateY(-5px) rotate(45deg);
+  box-shadow: 0 0 0 #fff;
+} */
+
+/* .tag {
+  width: 9rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: 0;
+  left: 5.5rem;
+  background: var(--bg-color);
+  border-radius: 0 1rem 0 0;
+  padding: 0.3rem;
+} */
+
+aside {
+  width: 57px;
+  transition: 0.5s;
+}
+
+aside.active {
+  width: 200px;
+}
+
+aside > div > div:nth-child(2) {
+  overflow: hidden;
+}
+
+aside > div > div:nth-child(4) {
+  overflow: hidden;
+}
+
+/* aside.active > div > div.logo {
+  display: block;
+} */
+
+main {
+  transform: translateX(0); /* <-- penting! state awal harus ada */
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+main.active {
+  transform: translateX(130px);
+  width: calc(100% - 130px);
+}
+
+aside ul li.active {
+  color: #fa7055;
+  background-color: #eff2f7;
+  border-radius: 17px 0 0 17px;
+}
+
+/* aside ul li a::before,
+aside ul li a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: transparent;
+  transition: all 1s ease-in-out; ⬅️ transisi di sini
+}
+
+aside ul li a.active::before {
+  top: -20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 5px 5px 0 5px var(--color-white);
+  opacity: 1;
+}
+
+aside ul li a.active::after {
+  bottom: -20px;
+  border-top-right-radius: 20px;
+  box-shadow: 5px -5px 0 5px var(--color-white);
+  opacity: 1;
+} */
+
+aside ul li.active::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: 0px;
+  width: 20px;
+  height: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 5px 5px 0 5px #eff2f7;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+aside ul li.active::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: 0px;
+  width: 20px;
+  height: 20px;
+  border-top-right-radius: 20px;
+  box-shadow: 5px -5px 0 5px #eff2f7;
+  background: transparent;
+  transition: all 0.3s ease;
+}
